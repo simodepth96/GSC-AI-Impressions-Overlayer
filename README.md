@@ -17,7 +17,7 @@ Search Console reports generative AI impressions (AI Overviews and AI Mode) in a
 
 ## Requirements
 
-- A Search Console property that has the Generative AI report. Google rolled it out to all sites on 31 August 2026. The data starts from 18 May 2026 and shows impressions only (no clicks).
+- A Search Console property in **English** (add ?hl=en in the URL bar) that has the **Generative AI report**. Google rolled it out to all sites on 31 August 2026. The data starts from 18 May 2026 and shows impressions only (no clicks).
 
 ## Installation
 
