@@ -36,14 +36,14 @@ Install it as a **bookmark**, not by pasting into the address bar.
 2. Set the date range, Compare option and filters you want. They must match what you'll use on the main report, including the dates, Search type, and any Page, Country or Device filter.
 3. Wait for the chart to load, then click the bookmarklet.
 4. A panel appears at the bottom right and reports what it captured, for example *"Captured 28 points (plus the dotted previous-period line)…"*.
-![The Generative AI features report in Search Console, showing the impressions line the bookmarklet captures](images/generative-ai-report.png)
+![The Generative AI features report in Search Console, showing the impressions line the bookmarklet captures](generative-ai-report.png.png)
 
 ### 2. View the overlay on the main report
 
 1. Open **Performance → Search results** from the left menu. Don't reload the page.
 2. Keep **Total impressions** ticked.
 3. The grey line (and dashed previous-period line) appear on the chart.
-![The main Search results performance report in year-over-year Compare mode, where the grey line is drawn](images/search-results-report.png)
+![The main Search results performance report in year-over-year Compare mode, where the grey line is drawn](search-results-report.png.png)
 
 ### Panel buttons
 
