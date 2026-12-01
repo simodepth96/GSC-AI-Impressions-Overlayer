@@ -1,4 +1,4 @@
-# GSC Generative AI Impressions Overlay
+# GSC Generative AI Impressions, Clicks & CTR Overlay
 
 A JavaScript bookmarklet for Google Search Console that takes the impressions line from the **Generative AI** performance report and overlays it as a **grey line** on the main **Search results** performance chart.
 
@@ -9,15 +9,17 @@ Search Console reports generative AI impressions (AI Overviews and AI Mode) in a
 
 ## What it does
 
-- Captures the impressions line from **Performance → Search results → Generative AI**.
+- Captures the impressions, Clicks & CTR linea from **Performance → Search results → Generative AI**.
 - Draws it on the main **Performance → Search results** chart as:
-  - a **solid grey line** (`#9e9e9e`) for the current period
-- Plots on the chart's Impressions axis at true values, or optionally scaled to match the peak of your impressions line.
+  - Clicks: a **solid grey line**  for the current period
+  - Impressions: a solid **yellow line** for the current period
+  - CTR: a solid **pink line** for the current period
+- Plots on the chart's Impressions, clicks and CTR axis at true values, or optionally scaled to match the peak of your impressions, CTR and clicks line.
 - Redraws itself if you resize the window or change the chart.
 
 ## Requirements
 
-- A Search Console property in **English** (add ?hl=en in the URL bar) that has the **Generative AI report**. Google rolled it out to all sites on 31 August 2026. The data starts from 18 May 2026 and shows impressions only (no clicks).
+- A Search Console property in **English** (add ?hl=en in the URL bar) that has the **Generative AI report**. Google rolled it out to all sites on 31 August 2026. The data starts from **18 May 2026** and shows impressions, clicks and CTR from AI search.
 
 ## Installation
 
@@ -41,8 +43,8 @@ Install it as a **bookmark**, not by pasting into the address bar.
 ### 2. View the overlay on the main report
 
 1. Open **Performance → Search results** from the left menu. Don't reload the page.
-2. Keep **Total impressions** ticked.
-3. The grey line (and dashed previous-period line) appear on the chart.
+2. Keep **Total impressions**, **Total Clicks** and **CTR** ticked.
+3. The grey, yellow and pink lines (and dashed previous-period line) appear on the chart.
 ![The main Search results performance report in year-over-year Compare mode, where the grey line is drawn](search-results-report.png.png)
 
 ### Panel buttons
