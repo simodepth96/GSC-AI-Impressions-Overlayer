@@ -38,21 +38,30 @@ Install it as a **bookmark**, not by pasting into the address bar.
 2. Set the date range, Compare option and filters you want. They must match what you'll use on the main report, including the dates, Search type, and any Page, Country or Device filter.
 3. Wait for the chart to load, then click the bookmarklet.
 4. A panel appears at the bottom right and reports what it captured, for example *"Captured 28 points (plus the dotted previous-period line)…"*.
-![The Generative AI features report in Search Console, showing the impressions line the bookmarklet captures](generative-ai-report.png.png)
+![The Generative AI features report in Search Console, showing the impressions line the bookmarklet captures](generative-ai-report.png)
 
 ### 2. View the overlay on the main report
 
 1. Open **Performance → Search results** from the left menu. Don't reload the page.
 2. Keep **Total impressions**, **Total Clicks** and **CTR** ticked.
 3. The grey, yellow and pink lines (and dashed previous-period line) appear on the chart.
-![The main Search results performance report in year-over-year Compare mode, where the grey line is drawn](search-results-report.png.png)
+
+Example of **AI CTR**
+![The main Search results performance report in year-over-year Compare mode, where the pink line is drawn](searc-results-ctr.png)
+
+Example of **AI Clicks**
+![The main Search results performance report in year-over-year Compare mode, where the pink line is drawn](search-report-clicks.png)
+
+Example of **AI Impressions**
+![The main Search results performance report in year-over-year Compare mode, where the pink line is drawn](search-report-impressions.png)
+
 
 ### Panel buttons
 
 | Button | What it does |
 | --- | --- |
 | **Overlay: ON/OFF** | Shows or hides the grey lines. |
-| **Scale: true values / fit to chart** | Switches between real values on the Impressions axis and stretching the grey line to the same peak as your impressions line. The "fit" height is not a real value. |
+| **Scale: true values / fit to chart** | Switches between real values on the Impressions, CTR, clicks axis and stretching the grey, pink and yellow lines to the same peak as your impressions line. The "fit" height is not a real value. |
 | **Capture this chart now (manual)** | Re-captures the current chart by hand if automatic capture didn't run. |
 | **Diagnostics (if it fails)** | Shows a text box describing what the script found on the chart. Useful for bug reports. |
 | **Clear captured data** | Deletes the saved capture. |
