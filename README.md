@@ -17,6 +17,10 @@ Search Console reports generative AI impressions (AI Overviews and AI Mode) in a
 - Plots on the chart's Impressions, clicks and CTR axis at true values, or optionally scaled to match the peak of your impressions, CTR and clicks line.
 - Redraws itself if you resize the window or change the chart.
 
+Hover over the data points to compare AI metrics vs traditional metrics
+
+![The main Search results performance report in year-over-year Compare mode, where the pink line is drawn](overlayer-clics-ai.png)
+
 ## Requirements
 
 - A Search Console property in **English** (add ?hl=en in the URL bar) that has the **Generative AI report**. Google rolled it out to all sites on 31 August 2026. The data starts from **18 May 2026** and shows impressions, clicks and CTR from AI search.
@@ -54,6 +58,7 @@ Example of **AI Clicks**
 
 Example of **AI Impressions**
 ![The main Search results performance report in year-over-year Compare mode, where the pink line is drawn](search-report-impressions.png)
+
 
 
 ### Panel buttons
