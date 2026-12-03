@@ -1,42 +1,40 @@
 # GSC Generative AI vs Non-AI Overlay
 
-A JavaScript bookmarklet for Google Search Console that copies the **Generative AI** report's **clicks, impressions and CTR** onto the main **Search results** performance chart, and calculates an estimated **non-AI** (classic) performance line by subtracting AI from the standard totals.
-
-Search Console reports generative AI activity (AI Overviews and AI Mode) in a separate report, so you can't see it next to your total performance. This bookmarklet copies the lines from one report to the other and shows three views side by side, without double-counting:
+A JavaScript bookmarklet for Google Search Console that copies the **Generative AI** report's **clicks, impressions and CTR** onto the main **Search results** performance chart and calculates **non-AI** (classic) performance by subtracting AI from the standard totals, without double-counting.
 
 | View | Meaning |
 | --- | --- |
-| **Standard Search** | The normal Search results report. **Already includes** AI activity. |
+| **Standard Search** | The normal Search results report. It **already includes** AI activity. |
 | **Generative AI** | The Generative AI report (AI Overviews and AI Mode grouped together). A subset of standard. |
-| **Non-AI (derived estimate)** | Standard minus Generative AI. |
+| **Non-AI** | Standard minus Generative AI, per day. |
 
-> **Status: experimental.** Google doesn't expose the Generative AI report through the Search Analytics API or the BigQuery export, so this bookmarklet reads the chart as it is drawn on screen.
+> **Status: experimental.** Google doesn't expose the Generative AI report through the Search Analytics API or the BigQuery export, so the bookmarklet reads Search Console's own chart and hover tooltips on screen.
 
 ## What it does
 
-- Captures **clicks, impressions and CTR** from **Performance → Search results → Generative AI**, including the **previous period** when Compare is on.
-- Draws them on the main **Search results** chart, at true values on the chart's own axes:
-  - AI impressions: **grey line** (the original styling)
+- Captures **clicks, impressions and CTR** from **Performance → Search results → Generative AI** (and the previous period when Compare is on).
+- Reads the **exact daily values** from Search Console's own hover tooltip, on both reports, instead of estimating them from the chart (see [Exact values](#exact-values)).
+- Draws the AI lines on the main **Search results** chart at true values:
+  - AI impressions: **grey line**
   - AI clicks: **dark blue-grey line**
   - AI CTR: **pink line**
-  - Previous period: the same colours, **dashed and lighter**
-- Calculates **non-AI** values per day:
+  - Previous period: same colours, **dashed and lighter**
+- Calculates **non-AI** per day:
   - Non-AI clicks = standard clicks − AI clicks
   - Non-AI impressions = standard impressions − AI impressions
   - Non-AI CTR = non-AI clicks ÷ non-AI impressions (CTR and position are **never subtracted directly**)
-- Shows a **hover tooltip** with three labelled blocks: Standard Search, Generative AI, and Non-AI (derived estimate), plus previous-period values where available. A dot marks the hovered day on each AI line.
-- Optionally draws the non-AI estimate as **teal dashed lines** (**Non-AI lines** toggle, off by default).
-- Shows **period totals** in the panel (standard, AI and derived non-AI) taken from the report's top-level tiles, not from query-level data.
-- Redraws itself when you resize the window or change the chart.
+- Shows a **hover tooltip** with two blocks: Generative AI, and Non-AI. Search Console's own tooltip already shows the standard figures, so they're not repeated.
+- Optionally draws non-AI as **teal dashed lines** (**Non-AI lines** toggle, off by default).
+- Shows **period totals** in the panel (standard, AI, derived non-AI) from the report's top-level tiles.
+- The panel can be **minimised** with the **–** button while you analyse.
 
 AI clicks are already counted inside standard totals. The overlay plots them as separate lines and **never adds them on top**.
 
-![The main Search results performance report in year-over-year Compare mode, where the AI lines are drawn](Screenshot%202026-12-02%20154045.png)
-
 ## Requirements
 
-- A Search Console property in **English** (add `?hl=en` to the URL) that has the **Generative AI report**. Google rolled it out to all sites on 31 August 2026. Data starts from **18 May 2026**.
-- A **web** search type. The Generative AI report doesn't cover Image, Video or News, so the overlay is hidden for those.
+- A Search Console property in **English** (add `?hl=en` to the URL) with the **Generative AI report**. Google rolled it out to all sites on 31 August 2026; data starts from **18 May 2026**.
+- A **web** search type. The overlay is hidden for Image, Video and News.
+- The chart must be **scrolled into view** while the bookmarklet reads values.
 
 ## Installation
 
@@ -52,65 +50,73 @@ Install it as a **bookmark**, not by pasting into the address bar.
 ### 1. Capture the Generative AI data
 
 1. Go to **Performance → Search results → Generative AI**.
-2. Set the date range, Compare option and filters you want. They **must match** what you'll use on the main report: dates, property, and any Page, Query, Country, Device or Search appearance filter.
-3. Click the bookmarklet. It switches on the Total clicks, Total impressions and Average CTR metrics if they're off, then captures automatically.
-4. The panel reports what it captured, for example *"Captured Generative AI clicks, impressions, CTR for 31/08/2026 - 30/11/2026 (92 days), including previous period. Filters: none."*
-
-![The Generative AI features report in Search Console](generative-ai-report.png)
+2. Set the date range, Compare option and filters you want. They **must match** the main report: dates, property, and any Page, Query, Country, Device or Search appearance filter.
+3. Scroll the chart into view and click the bookmarklet. It switches on Total clicks, Total impressions and Average CTR if needed, captures the chart, then **reads the exact value for each day** from the hover tooltip. Progress shows as *"Reading exact values 23/92..."*. Leave the mouse alone until it finishes.
+4. The panel reports the result, for example *"Generative AI report: exact values read for 92/92 days."*
 
 ### 2. View the overlay on the main report
 
 1. Open **Performance → Search results**. Don't reload the page.
-2. Keep **Total clicks**, **Total impressions** and **Average CTR** switched on. The bookmarklet turns on any that are off. If it can't, use **Turn on missing metrics now**.
-3. The AI lines appear on the chart. Hover over the chart to compare standard, AI and non-AI values for that day.
-
-
-**AI Overlayer Demo** in full on the search results report 
-![The Generative AI features report in Search Console](ai%20overlayer%20demo.png)
-
+2. Keep **Total clicks** and **Total impressions** switched on (the bookmarklet turns them on if it can; otherwise use **Turn on missing metrics now**). The bookmarklet reads the exact standard value for each day the same way.
+3. The AI lines appear. Hover the chart to see AI and non-AI values for that day.
 
 ### Hover tooltip
 
 | Block | Source |
 | --- | --- |
-| **Standard Search (includes AI)** | The native tooltip numbers when they can be read exactly, otherwise values read from the chart (labelled "from chart"). |
-| **Generative AI (AI Overviews + AI Mode)** | Your captured Generative AI report data for that date. |
-| **Non-AI (derived estimate\*)** | Standard minus AI, calculated per day. CTR is non-AI clicks ÷ non-AI impressions. |
+| **Generative AI (AI Overviews + AI Mode)** | Your captured Generative AI report values for that date. Labelled *"estimated from chart"* if not read exactly. |
+| **Non-AI (exact: standard minus AI)** | Standard minus AI for that day, when both are exact. Otherwise labelled **Non-AI (estimate)**. |
 
 Previous-period values appear as *(prev …)* when Compare is on in both reports.
 
-### Panel buttons
+## Exact values
+
+The non-AI figure is only as accurate as its two inputs, so the bookmarklet reads both from Search Console's hover tooltips:
+
+- **On the Generative AI report**, it hovers every day of the chart and records the tooltip's clicks and impressions.
+- **On Search results**, it does the same for the standard clicks and impressions.
+- **Date check:** a value is only used if the tooltip's date matches the day being read.
+- **Hovering also teaches it.** Any day you hover yourself on either report is recorded exactly.
+- **CTR is recalculated** from the exact clicks and impressions, not taken from the rounded tooltip CTR.
+
+A day is labelled **exact** only when both the standard and AI values for that day were read from tooltips. Otherwise the tooltip says **estimate**, and the values come from the chart's geometry, which can be off by a few units.
+
+The status line shows coverage, for example *"Exact values: standard 92/92 days, AI 92/92 days"*.
+
+## Panel buttons
 
 | Button | What it does |
 | --- | --- |
+| **– / +** | Minimises or expands the panel. |
 | **Overlay: ON/OFF** | Shows or hides the overlay. |
-| **AI scale: true values / fit to chart** | Real values on the chart's axes, or AI lines stretched to the same peak as the standard line. The "fit" height is not a real value. The tooltip always shows true values. |
-| **Non-AI lines: ON/OFF** | Draws the derived non-AI estimate as teal dashed lines. The tooltip always includes non-AI values. |
-| **Page type: auto / forced** | Overrides detection of the Generative AI report vs Search results page if auto-detection is wrong. |
-| **Turn on missing metrics now** | Clicks the Clicks, Impressions and CTR tiles that aren't showing on the chart. |
-| **Capture this chart now (manual)** | Re-captures the current chart if automatic capture didn't run. |
-| **Diagnostics (if it fails)** | Shows a text box describing what the script found: series, axes, dates, tiles, stored data, URL parameters and tooltip detection. Useful for bug reports. |
+| **AI scale: true values / fit to chart** | Real values on the chart's axes, or AI lines stretched to the standard line's peak. The tooltip always shows true values. |
+| **Non-AI lines: ON/OFF** | Draws non-AI as teal dashed lines. The tooltip always includes non-AI values. |
+| **Page type: auto / forced** | Overrides detection of the Generative AI report vs Search results page. |
+| **Turn on missing metrics now** | Clicks the Clicks, Impressions and CTR tiles that aren't showing. |
+| **Re-scan exact values** | Reads the exact daily values again. Use it after changing dates or filters. |
+| **Probe tooltip (hover chart, wait 3s)** | Hover the chart for 3 seconds and it reports whether it can find and read Search Console's tooltip. Useful if exact values don't work. |
+| **Capture this chart now (manual)** | Re-captures the chart if automatic capture didn't run. |
+| **Diagnostics (if it fails)** | Shows what the script found: series, axes, dates, tiles, stored data, URL parameters. |
 | **Clear captured data** | Deletes the saved capture. |
-| **Close** | Removes the panel, lines and tooltip. Clicking the bookmarklet again does the same. |
+| **Close** | Removes the panel, lines and tooltip. |
 
-The panel also shows **period totals** (standard, AI and derived non-AI) when the chart's date range exactly matches the captured range.
+The panel also shows **period totals** when the chart's date range exactly matches the captured range.
 
 ## How the numbers are matched
 
-- **By date, not position.** Dates are read from the chart's x-axis (including `M/D/YY` labels) and each AI value is matched to the same day. Non-AI figures appear only for days present in both reports. The status line shows coverage, for example *"clicks 92/92"*.
-- **Filters and property are checked.** The capture stores the property and any Page, Query, Country, Device or Search appearance filters from the URL. If they differ on the Search results page, the overlay is hidden with a message showing both sets, and a new capture with different filters replaces the old one.
+- **By date, not position.** Dates are read from the chart's x-axis (including `M/D/YY` labels). Non-AI appears only for days present in both reports.
+- **Filters and property are checked.** The capture stores the property and any Page, Query, Country, Device or Search appearance filter from the URL. If they differ on Search results, the overlay is hidden with a message, and a new capture with different filters replaces the old one.
 - **Search type is checked.** Anything other than web hides the overlay.
-- **Totals use the report tiles.** Period totals come from the top-level Total clicks, Total impressions and Average CTR tiles on both reports, not from query-level exports, which can differ because of anonymised queries.
-- **Negative results are not shown.** If AI exceeds standard for a day by more than rounding noise, the non-AI value shows as *n/a*.
+- **Totals use the report tiles**, not query-level exports, which can differ because of anonymised queries.
+- **Negative results are not shown.** If AI exceeds standard for a day by more than rounding noise, non-AI shows *n/a*.
 
 ## Limitations
 
-- **Reads the screen, not an API.** Changes to Google's markup can break it.
-- **Chart-derived values are approximate.** Daily values are rebuilt from chart geometry, so small counts can be off by a few units. Exact numbers are used where the native tooltip shows plain figures (not abbreviated, like 1.2K).
-- **Rounded period totals.** The tiles abbreviate values (for example "13.1M"), so period totals and their non-AI subtraction are rounded.
-- **Non-AI is an estimate.** A query can trigger both an AI feature and a traditional result, so impressions can overlap and non-AI impressions may be understated. Clicks don't overlap in the same way. AI Overviews and AI Mode are grouped together and can't be separated.
+- **Reads the screen, not an API.** Changes to Google's markup can break it. If the tooltip can't be read automatically, values fall back to chart estimates (clearly labelled) until you hover days yourself. Use **Probe tooltip** to check.
+- **Exact reading covers the current period.** Previous-period (Compare) values are still estimated from the chart.
+- **Re-scan after changing dates or filters**, and keep the chart in view while it scans. The scan takes about half a second per day, so a long range takes a while.
+- **Period totals are rounded.** The tiles abbreviate values (for example "13.1M"), so period totals and their subtraction are rounded. Daily non-AI values are not affected.
+- **Impressions can overlap.** A query can trigger both an AI feature and a traditional result, so non-AI impressions may be understated even when the arithmetic is exact. AI Overviews and AI Mode are grouped together and can't be separated.
 - **Filters are read from the URL.** A filter held elsewhere in the page can't be detected, so check the captured filters shown in the status line.
-- **Previous-period detection is best-effort.** Comparison lines are identified by dashed style or series name. Run Diagnostics if they don't appear.
-- **Re-capture after changing dates or filters.** The overlay uses the most recent capture and tells you when the range or filters differ, but it can't know your intent.
-- **No persistence across reloads.** After a full page reload, click the bookmarklet again. Your capture is still saved in the browser.
-- **Generative AI is already inside the standard totals.** The report is a subset of your existing numbers, not an addition to them.
+- **No persistence across full reloads.** Click the bookmarklet again; your capture is still saved in the browser, but exact standard values are re-read.
+- **Generative AI is already inside the standard totals.** The report is a subset, not an addition.
