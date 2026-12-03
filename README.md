@@ -66,7 +66,7 @@ Install it as a **bookmark**, not by pasting into the address bar.
 
 
 **AI Overlayer Demo** in full on the search results report 
-![The Generative AI features report in Search Console](ai%overlayer%demo.png)
+![The Generative AI features report in Search Console](ai%20overlayer%20demo.png)
 
 
 ### Hover tooltip
