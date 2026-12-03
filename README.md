@@ -65,8 +65,8 @@ Install it as a **bookmark**, not by pasting into the address bar.
 3. The AI lines appear on the chart. Hover over the chart to compare standard, AI and non-AI values for that day.
 
 
-Example of **AI clicks**
-![AI clicks line](search-report-clicks.png)
+**AI Overlayer Demo** in full on the search results report 
+![The Generative AI features report in Search Console](ai%overlayer%demo.png)
 
 
 ### Hover tooltip
