@@ -10,6 +10,7 @@ A JavaScript bookmarklet for Google Search Console that copies the **Generative 
 
 > **Status: experimental.** Google doesn't expose the Generative AI report through the Search Analytics API or the BigQuery export, so the bookmarklet reads Search Console's own chart and hover tooltips on screen.
 
+![AI Overlayer Demo](/ai-overlayer-demos.png)
 ## What it does
 
 - Captures **clicks, impressions and CTR** from **Performance → Search results → Generative AI** (and the previous period when Compare is on).
