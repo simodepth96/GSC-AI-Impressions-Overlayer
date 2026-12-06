@@ -10,7 +10,7 @@ A JavaScript bookmarklet for Google Search Console that copies the **Generative 
 
 > **Status: experimental.** Google doesn't expose the Generative AI report through the Search Analytics API or the BigQuery export, so the bookmarklet reads Search Console's own chart and hover tooltips on screen.
 
-![AI Overlayer Demo](/ai-overlayer-demos.png)
+
 ## What it does
 
 - Captures **clicks, impressions and CTR** from **Performance → Search results → Generative AI** (and the previous period when Compare is on).
@@ -53,22 +53,26 @@ Install it as a **bookmark**, not by pasting into the address bar.
 1. Go to **Performance → Search results → Generative AI**.
 2. Set the date range, Compare option and filters you want. They **must match** the main report: dates, property, and any Page, Query, Country, Device or Search appearance filter.
 3. Scroll the chart into view and click the bookmarklet. It switches on Total clicks, Total impressions and Average CTR if needed, captures the chart, then **reads the exact value for each day** from the hover tooltip. Progress shows as *"Reading exact values 23/92..."*. Leave the mouse alone until it finishes.
-4. The panel reports the result, for example *"Generative AI report: exact values read for 92/92 days."*
+4. If the progress stops or no values are read, click **Re-read exact values**. If that doesn't help, see **Diagnostics** below.
+
+![AI Overlayer Demo](genai-demo.png)
 
 ### 2. View the overlay on the main report
 
 1. Open **Performance → Search results**. Don't reload the page.
-2. Keep **Total clicks** and **Total impressions** switched on (the bookmarklet turns them on if it can; otherwise use **Turn on missing metrics now**). The bookmarklet reads the exact standard value for each day the same way.
+2. Keep **Total clicks** and **Total impressions** switched on. The bookmarklet turns them on if it can; if not, click the tiles yourself. It then reads the exact standard value for each day the same way.
 3. The AI lines appear. Hover the chart to see AI and non-AI values for that day.
+
+![AI Overlayer Demo](ai-overlayer-demos.png)
 
 ### Hover tooltip
 
 | Block | Source |
 | --- | --- |
 | **Generative AI (AI Overviews + AI Mode)** | Your captured Generative AI report values for that date. Labelled *"estimated from chart"* if not read exactly. |
-| **Non-AI (exact: standard minus AI)** | Standard minus AI for that day, when both are exact. Otherwise labelled **Non-AI (estimate)**. |
+| **Non-AI (exact: standard - AI)** | Standard - AI for that day, when both are exact. Otherwise labelled **Non-AI (estimate)**. |
 
-Previous-period values appear as *(prev …)* when Compare is on in both reports.
+Search Console's own tooltip already shows the standard figures, so they aren't repeated. Previous-period values appear as *(prev …)* when Compare is on in both reports.
 
 ## Exact values
 
@@ -90,18 +94,12 @@ The status line shows coverage, for example *"Exact values: standard 92/92 days,
 | --- | --- |
 | **– / +** | Minimises or expands the panel. |
 | **Overlay: ON/OFF** | Shows or hides the overlay. |
-| **AI scale: true values / fit to chart** | Real values on the chart's axes, or AI lines stretched to the standard line's peak. The tooltip always shows true values. |
-| **Non-AI lines: ON/OFF** | Draws non-AI as teal dashed lines. The tooltip always includes non-AI values. |
-| **Page type: auto / forced** | Overrides detection of the Generative AI report vs Search results page. |
-| **Turn on missing metrics now** | Clicks the Clicks, Impressions and CTR tiles that aren't showing. |
-| **Re-scan exact values** | Reads the exact daily values again. Use it after changing dates or filters. |
-| **Probe tooltip (hover chart, wait 3s)** | Hover the chart for 3 seconds and it reports whether it can find and read Search Console's tooltip. Useful if exact values don't work. |
-| **Capture this chart now (manual)** | Re-captures the chart if automatic capture didn't run. |
-| **Diagnostics (if it fails)** | Shows what the script found: series, axes, dates, tiles, stored data, URL parameters. |
+| **Re-read exact values** | Reads the exact daily values again. Use it after changing dates or filters, or if the first read stopped early. |
+| **Diagnostics (hover chart, wait 3s)** | Hover the chart and hold still for 3 seconds. It then shows a text box describing what it found: the tooltip text and values it could read, series, dates, stored data and URL parameters. Useful for bug reports. |
 | **Clear captured data** | Deletes the saved capture. |
 | **Close** | Removes the panel, lines and tooltip. |
 
-The panel also shows **period totals** when the chart's date range exactly matches the captured range.
+Switching on the Clicks, Impressions and CTR metrics is automatic. The panel also shows **period totals** when the chart's date range exactly matches the captured range.
 
 ## How the numbers are matched
 
@@ -113,9 +111,9 @@ The panel also shows **period totals** when the chart's date range exactly match
 
 ## Limitations
 
-- **Reads the screen, not an API.** Changes to Google's markup can break it. If the tooltip can't be read automatically, values fall back to chart estimates (clearly labelled) until you hover days yourself. Use **Probe tooltip** to check.
+- **Reads the screen, not an API.** Changes to Google's markup can break it. If the tooltip can't be read automatically, values fall back to chart estimates (clearly labelled) until you hover days yourself. Use **Diagnostics** to check what it can read.
 - **Exact reading covers the current period.** Previous-period (Compare) values are still estimated from the chart.
-- **Re-scan after changing dates or filters**, and keep the chart in view while it scans. The scan takes about half a second per day, so a long range takes a while.
+- **Re-read after changing dates or filters**, and keep the chart in view while it reads. It takes about half a second per day, so a long range takes a while.
 - **Period totals are rounded.** The tiles abbreviate values (for example "13.1M"), so period totals and their subtraction are rounded. Daily non-AI values are not affected.
 - **Impressions can overlap.** A query can trigger both an AI feature and a traditional result, so non-AI impressions may be understated even when the arithmetic is exact. AI Overviews and AI Mode are grouped together and can't be separated.
 - **Filters are read from the URL.** A filter held elsewhere in the page can't be detected, so check the captured filters shown in the status line.
