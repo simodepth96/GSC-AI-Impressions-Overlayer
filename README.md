@@ -55,13 +55,15 @@ Install it as a **bookmark**, not by pasting into the address bar.
 3. Scroll the chart into view and click the bookmarklet. It switches on Total clicks, Total impressions and Average CTR if needed, captures the chart, then **reads the exact value for each day** from the hover tooltip. Progress shows as *"Reading exact values 23/92..."*. Leave the mouse alone until it finishes.
 4. If the progress stops or no values are read, click **Re-read exact values**. If that doesn't help, see **Diagnostics** below.
 
-![AI Overlayer Demo](genai-demo.png)
+![AI Overlayer Demo](genai-report.png)
+
 
 ### 2. View the overlay on the main report
 
 1. Open **Performance → Search results**. Don't reload the page.
 2. Keep **Total clicks** and **Total impressions** switched on. The bookmarklet turns them on if it can; if not, click the tiles yourself. It then reads the exact standard value for each day the same way.
 3. The AI lines appear. Hover the chart to see AI and non-AI values for that day.
+
 
 ![AI Overlayer Demo](ai-overlayer-demos.png)
 
